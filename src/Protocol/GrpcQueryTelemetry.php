@@ -41,7 +41,7 @@ class GrpcQueryTelemetry extends \Google\Protobuf\Internal\Message
      */
     private $arguments;
     /**
-     * Duration in nanoseconds.
+     * Duration in nanoseconds, covering this step and everything nested below it.
      *
      * Generated from protobuf field <code>int64 spentTime = 5;</code>
      */
@@ -53,6 +53,34 @@ class GrpcQueryTelemetry extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcOffsetDateTime startedAt = 6;</code>
      */
     protected $startedAt = null;
+    /**
+     * Duration in nanoseconds this step spent on its own work - its spentTime less the time accounted for by its
+     * direct children. A parent's spentTime is not the sum of its children's, so this is the number that says how
+     * much of a phase is the phase itself rather than the phases inside it.
+     * This is a server-derived convenience, not part of the telemetry object's identity: the engine does not track
+     * it, and the Java driver does not reconstruct it when it rebuilds the tree from this message. It is emitted so
+     * that clients which consume the wire format directly do not each have to sum the children themselves.
+     *
+     * Generated from protobuf field <code>int64 selfTime = 7;</code>
+     */
+    protected $selfTime = 0;
+    /**
+     * Typed numeric measurements recorded for this step - cardinalities, costs and I/O counters the engine computed
+     * while answering the query. Unlike `arguments`, which is prose, these are values a client can compare and chart
+     * without parsing English. Absent when nothing was measured for this step, which is the case for every step but
+     * the root.
+     *
+     * Generated from protobuf field <code>optional .io.evitadb.externalApi.grpc.generated.GrpcQueryTelemetryMetrics metrics = 8;</code>
+     */
+    protected $metrics = null;
+    /**
+     * Structure of the formula this phase built or ran. Present only when the query asked for it with
+     * `queryTelemetry(plan())`, and then only on the phases that own a formula: each PLANNING_FILTER_ALTERNATIVE step
+     * carries the candidate it costed - including the ones that lost - and the root carries the plan that ran.
+     *
+     * Generated from protobuf field <code>optional .io.evitadb.externalApi.grpc.generated.GrpcFormulaPlan plan = 9;</code>
+     */
+    protected $plan = null;
 
     /**
      * Constructor.
@@ -70,10 +98,26 @@ class GrpcQueryTelemetry extends \Google\Protobuf\Internal\Message
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $arguments
      *           Arguments of the processing phase.
      *     @type int|string $spentTime
-     *           Duration in nanoseconds.
+     *           Duration in nanoseconds, covering this step and everything nested below it.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcOffsetDateTime $startedAt
      *           Wall-clock instant at which the query began. Set only on the root step - it anchors the whole tree in time,
      *           so the wall-clock position of any other node is startedAt plus that node's start offset.
+     *     @type int|string $selfTime
+     *           Duration in nanoseconds this step spent on its own work - its spentTime less the time accounted for by its
+     *           direct children. A parent's spentTime is not the sum of its children's, so this is the number that says how
+     *           much of a phase is the phase itself rather than the phases inside it.
+     *           This is a server-derived convenience, not part of the telemetry object's identity: the engine does not track
+     *           it, and the Java driver does not reconstruct it when it rebuilds the tree from this message. It is emitted so
+     *           that clients which consume the wire format directly do not each have to sum the children themselves.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcQueryTelemetryMetrics $metrics
+     *           Typed numeric measurements recorded for this step - cardinalities, costs and I/O counters the engine computed
+     *           while answering the query. Unlike `arguments`, which is prose, these are values a client can compare and chart
+     *           without parsing English. Absent when nothing was measured for this step, which is the case for every step but
+     *           the root.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcFormulaPlan $plan
+     *           Structure of the formula this phase built or ran. Present only when the query asked for it with
+     *           `queryTelemetry(plan())`, and then only on the phases that own a formula: each PLANNING_FILTER_ALTERNATIVE step
+     *           carries the candidate it costed - including the ones that lost - and the root carries the plan that ran.
      * }
      */
     public function __construct($data = NULL) {
@@ -188,7 +232,7 @@ class GrpcQueryTelemetry extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Duration in nanoseconds.
+     * Duration in nanoseconds, covering this step and everything nested below it.
      *
      * Generated from protobuf field <code>int64 spentTime = 5;</code>
      * @return int|string
@@ -199,7 +243,7 @@ class GrpcQueryTelemetry extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Duration in nanoseconds.
+     * Duration in nanoseconds, covering this step and everything nested below it.
      *
      * Generated from protobuf field <code>int64 spentTime = 5;</code>
      * @param int|string $var
@@ -247,6 +291,124 @@ class GrpcQueryTelemetry extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcOffsetDateTime::class);
         $this->startedAt = $var;
+
+        return $this;
+    }
+
+    /**
+     * Duration in nanoseconds this step spent on its own work - its spentTime less the time accounted for by its
+     * direct children. A parent's spentTime is not the sum of its children's, so this is the number that says how
+     * much of a phase is the phase itself rather than the phases inside it.
+     * This is a server-derived convenience, not part of the telemetry object's identity: the engine does not track
+     * it, and the Java driver does not reconstruct it when it rebuilds the tree from this message. It is emitted so
+     * that clients which consume the wire format directly do not each have to sum the children themselves.
+     *
+     * Generated from protobuf field <code>int64 selfTime = 7;</code>
+     * @return int|string
+     */
+    public function getSelfTime()
+    {
+        return $this->selfTime;
+    }
+
+    /**
+     * Duration in nanoseconds this step spent on its own work - its spentTime less the time accounted for by its
+     * direct children. A parent's spentTime is not the sum of its children's, so this is the number that says how
+     * much of a phase is the phase itself rather than the phases inside it.
+     * This is a server-derived convenience, not part of the telemetry object's identity: the engine does not track
+     * it, and the Java driver does not reconstruct it when it rebuilds the tree from this message. It is emitted so
+     * that clients which consume the wire format directly do not each have to sum the children themselves.
+     *
+     * Generated from protobuf field <code>int64 selfTime = 7;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setSelfTime($var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->selfTime = $var;
+
+        return $this;
+    }
+
+    /**
+     * Typed numeric measurements recorded for this step - cardinalities, costs and I/O counters the engine computed
+     * while answering the query. Unlike `arguments`, which is prose, these are values a client can compare and chart
+     * without parsing English. Absent when nothing was measured for this step, which is the case for every step but
+     * the root.
+     *
+     * Generated from protobuf field <code>optional .io.evitadb.externalApi.grpc.generated.GrpcQueryTelemetryMetrics metrics = 8;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcQueryTelemetryMetrics|null
+     */
+    public function getMetrics()
+    {
+        return $this->metrics;
+    }
+
+    public function hasMetrics()
+    {
+        return isset($this->metrics);
+    }
+
+    public function clearMetrics()
+    {
+        unset($this->metrics);
+    }
+
+    /**
+     * Typed numeric measurements recorded for this step - cardinalities, costs and I/O counters the engine computed
+     * while answering the query. Unlike `arguments`, which is prose, these are values a client can compare and chart
+     * without parsing English. Absent when nothing was measured for this step, which is the case for every step but
+     * the root.
+     *
+     * Generated from protobuf field <code>optional .io.evitadb.externalApi.grpc.generated.GrpcQueryTelemetryMetrics metrics = 8;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcQueryTelemetryMetrics $var
+     * @return $this
+     */
+    public function setMetrics($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcQueryTelemetryMetrics::class);
+        $this->metrics = $var;
+
+        return $this;
+    }
+
+    /**
+     * Structure of the formula this phase built or ran. Present only when the query asked for it with
+     * `queryTelemetry(plan())`, and then only on the phases that own a formula: each PLANNING_FILTER_ALTERNATIVE step
+     * carries the candidate it costed - including the ones that lost - and the root carries the plan that ran.
+     *
+     * Generated from protobuf field <code>optional .io.evitadb.externalApi.grpc.generated.GrpcFormulaPlan plan = 9;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcFormulaPlan|null
+     */
+    public function getPlan()
+    {
+        return $this->plan;
+    }
+
+    public function hasPlan()
+    {
+        return isset($this->plan);
+    }
+
+    public function clearPlan()
+    {
+        unset($this->plan);
+    }
+
+    /**
+     * Structure of the formula this phase built or ran. Present only when the query asked for it with
+     * `queryTelemetry(plan())`, and then only on the phases that own a formula: each PLANNING_FILTER_ALTERNATIVE step
+     * carries the candidate it costed - including the ones that lost - and the root carries the plan that ran.
+     *
+     * Generated from protobuf field <code>optional .io.evitadb.externalApi.grpc.generated.GrpcFormulaPlan plan = 9;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcFormulaPlan $var
+     * @return $this
+     */
+    public function setPlan($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcFormulaPlan::class);
+        $this->plan = $var;
 
         return $this;
     }

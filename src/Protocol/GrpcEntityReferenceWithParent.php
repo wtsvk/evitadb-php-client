@@ -43,10 +43,27 @@ class GrpcEntityReferenceWithParent extends \Google\Protobuf\Internal\Message
     protected $version = 0;
     /**
      * Recursive pointer to parent entity.
+     * When the ancestor above this one carries a requested body, this field still holds that ancestor - reduced to
+     * its primary key and its own chain of primary keys - so that a client which does not know `parentEntity` still
+     * receives the complete chain of ancestor primary keys, only without their bodies. Unset means nothing is
+     * reported above this ancestor: it is a hierarchy root, or the chain was cut by a `stopAt` bound or by the
+     * `MATCHING` parents behaviour.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcEntityReferenceWithParent parent = 4;</code>
      */
     protected $parent = null;
+    /**
+     * The very same ancestor as `parent`, carrying the body that was requested for it.
+     * Set only under the `COMPLETE` parents behaviour, which keeps an ancestor whose requested body could not be
+     * materialized in the chain as a bodyless pointer and continues the walk above it - so an ancestor carrying a
+     * body may sit above one that does not. Unset means the ancestor above this one has no body to report, either
+     * because none was requested, because it could not be materialized, or because there is no ancestor at all;
+     * read `parent` in that case. When both are set they describe one and the same ancestor, and `parentEntity` is
+     * the richer of the two.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity parentEntity = 5;</code>
+     */
+    protected $parentEntity = null;
 
     /**
      * Constructor.
@@ -69,6 +86,19 @@ class GrpcEntityReferenceWithParent extends \Google\Protobuf\Internal\Message
      *           in order to get the entity version you need to fetch the entity itself (with entity body).
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReferenceWithParent $parent
      *           Recursive pointer to parent entity.
+     *           When the ancestor above this one carries a requested body, this field still holds that ancestor - reduced to
+     *           its primary key and its own chain of primary keys - so that a client which does not know `parentEntity` still
+     *           receives the complete chain of ancestor primary keys, only without their bodies. Unset means nothing is
+     *           reported above this ancestor: it is a hierarchy root, or the chain was cut by a `stopAt` bound or by the
+     *           `MATCHING` parents behaviour.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $parentEntity
+     *           The very same ancestor as `parent`, carrying the body that was requested for it.
+     *           Set only under the `COMPLETE` parents behaviour, which keeps an ancestor whose requested body could not be
+     *           materialized in the chain as a bodyless pointer and continues the walk above it - so an ancestor carrying a
+     *           body may sit above one that does not. Unset means the ancestor above this one has no body to report, either
+     *           because none was requested, because it could not be materialized, or because there is no ancestor at all;
+     *           read `parent` in that case. When both are set they describe one and the same ancestor, and `parentEntity` is
+     *           the richer of the two.
      * }
      */
     public function __construct($data = NULL) {
@@ -174,6 +204,11 @@ class GrpcEntityReferenceWithParent extends \Google\Protobuf\Internal\Message
 
     /**
      * Recursive pointer to parent entity.
+     * When the ancestor above this one carries a requested body, this field still holds that ancestor - reduced to
+     * its primary key and its own chain of primary keys - so that a client which does not know `parentEntity` still
+     * receives the complete chain of ancestor primary keys, only without their bodies. Unset means nothing is
+     * reported above this ancestor: it is a hierarchy root, or the chain was cut by a `stopAt` bound or by the
+     * `MATCHING` parents behaviour.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcEntityReferenceWithParent parent = 4;</code>
      * @return \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReferenceWithParent|null
@@ -195,6 +230,11 @@ class GrpcEntityReferenceWithParent extends \Google\Protobuf\Internal\Message
 
     /**
      * Recursive pointer to parent entity.
+     * When the ancestor above this one carries a requested body, this field still holds that ancestor - reduced to
+     * its primary key and its own chain of primary keys - so that a client which does not know `parentEntity` still
+     * receives the complete chain of ancestor primary keys, only without their bodies. Unset means nothing is
+     * reported above this ancestor: it is a hierarchy root, or the chain was cut by a `stopAt` bound or by the
+     * `MATCHING` parents behaviour.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcEntityReferenceWithParent parent = 4;</code>
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReferenceWithParent $var
@@ -204,6 +244,54 @@ class GrpcEntityReferenceWithParent extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReferenceWithParent::class);
         $this->parent = $var;
+
+        return $this;
+    }
+
+    /**
+     * The very same ancestor as `parent`, carrying the body that was requested for it.
+     * Set only under the `COMPLETE` parents behaviour, which keeps an ancestor whose requested body could not be
+     * materialized in the chain as a bodyless pointer and continues the walk above it - so an ancestor carrying a
+     * body may sit above one that does not. Unset means the ancestor above this one has no body to report, either
+     * because none was requested, because it could not be materialized, or because there is no ancestor at all;
+     * read `parent` in that case. When both are set they describe one and the same ancestor, and `parentEntity` is
+     * the richer of the two.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity parentEntity = 5;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity|null
+     */
+    public function getParentEntity()
+    {
+        return $this->parentEntity;
+    }
+
+    public function hasParentEntity()
+    {
+        return isset($this->parentEntity);
+    }
+
+    public function clearParentEntity()
+    {
+        unset($this->parentEntity);
+    }
+
+    /**
+     * The very same ancestor as `parent`, carrying the body that was requested for it.
+     * Set only under the `COMPLETE` parents behaviour, which keeps an ancestor whose requested body could not be
+     * materialized in the chain as a bodyless pointer and continues the walk above it - so an ancestor carrying a
+     * body may sit above one that does not. Unset means the ancestor above this one has no body to report, either
+     * because none was requested, because it could not be materialized, or because there is no ancestor at all;
+     * read `parent` in that case. When both are set they describe one and the same ancestor, and `parentEntity` is
+     * the richer of the two.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity parentEntity = 5;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $var
+     * @return $this
+     */
+    public function setParentEntity($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity::class);
+        $this->parentEntity = $var;
 
         return $this;
     }

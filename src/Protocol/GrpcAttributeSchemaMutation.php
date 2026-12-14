@@ -53,6 +53,8 @@ class GrpcAttributeSchemaMutation extends \Google\Protobuf\Internal\Message
      *           Mutation is responsible for introducing a `GlobalAttributeSchema` into an `EvitaSession`.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaConflictResolutionOverrideMutation $setAttributeSchemaConflictResolutionOverrideMutation
      *           Mutation is responsible for setting value `AttributeSchema.conflictResolutionOverride` in `EntitySchema`.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation $setAttributeSchemaAcceleratedMutation
+     *           Mutation is responsible for setting the filter accelerators of an `AttributeSchema` in `EntitySchema`.
      * }
      */
     public function __construct($data = NULL) {
@@ -521,6 +523,37 @@ class GrpcAttributeSchemaMutation extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaConflictResolutionOverrideMutation::class);
         $this->writeOneof(17, $var);
+
+        return $this;
+    }
+
+    /**
+     * Mutation is responsible for setting the filter accelerators of an `AttributeSchema` in `EntitySchema`.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSetAttributeSchemaAcceleratedMutation setAttributeSchemaAcceleratedMutation = 18;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation|null
+     */
+    public function getSetAttributeSchemaAcceleratedMutation()
+    {
+        return $this->readOneof(18);
+    }
+
+    public function hasSetAttributeSchemaAcceleratedMutation()
+    {
+        return $this->hasOneof(18);
+    }
+
+    /**
+     * Mutation is responsible for setting the filter accelerators of an `AttributeSchema` in `EntitySchema`.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSetAttributeSchemaAcceleratedMutation setAttributeSchemaAcceleratedMutation = 18;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation $var
+     * @return $this
+     */
+    public function setSetAttributeSchemaAcceleratedMutation($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation::class);
+        $this->writeOneof(18, $var);
 
         return $this;
     }

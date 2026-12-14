@@ -44,13 +44,25 @@ class GrpcRestoreCatalogUnaryRequest extends \Google\Protobuf\Internal\Message
     /**
      * Total size of the complete backup file (bytes), as expected once all chunks have been
      * received; sent with every chunk. Once the bytes received so far reach exactly this size, the
-     * restore starts automatically. If more bytes are received than this, the server still returns
-     * a normal response for that (final) chunk and only afterwards discards the partial upload - an
-     * overshoot is not guaranteed to surface to the client as an error, so do not exceed it.
+     * restore starts automatically. If more bytes are received than this, the server discards the
+     * partial upload, cancels its restore task and answers the chunk with an error.
      *
      * Generated from protobuf field <code>int64 totalSizeInBytes = 4;</code>
      */
     protected $totalSizeInBytes = 0;
+    /**
+     * Position within the backup file (bytes, 0-based) at which this chunk starts.
+     * If unset, the chunk is appended wherever the bytes received so far end - the behaviour of
+     * clients that predate this field. If set, the server appends the chunk only when the offset
+     * equals the number of bytes received so far; a chunk that ends within the bytes already
+     * received is acknowledged without being written again, so repeating a chunk whose response was
+     * lost is safe; any other offset is refused with an error stating how many bytes were received.
+     * The first chunk (without `fileId`) must start at offset 0. A chunk arriving after the restore
+     * already started only reports the state of the restore task.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Int64Value offset = 5;</code>
+     */
+    protected $offset = null;
 
     /**
      * Constructor.
@@ -72,9 +84,17 @@ class GrpcRestoreCatalogUnaryRequest extends \Google\Protobuf\Internal\Message
      *     @type int|string $totalSizeInBytes
      *           Total size of the complete backup file (bytes), as expected once all chunks have been
      *           received; sent with every chunk. Once the bytes received so far reach exactly this size, the
-     *           restore starts automatically. If more bytes are received than this, the server still returns
-     *           a normal response for that (final) chunk and only afterwards discards the partial upload - an
-     *           overshoot is not guaranteed to surface to the client as an error, so do not exceed it.
+     *           restore starts automatically. If more bytes are received than this, the server discards the
+     *           partial upload, cancels its restore task and answers the chunk with an error.
+     *     @type \Google\Protobuf\Int64Value $offset
+     *           Position within the backup file (bytes, 0-based) at which this chunk starts.
+     *           If unset, the chunk is appended wherever the bytes received so far end - the behaviour of
+     *           clients that predate this field. If set, the server appends the chunk only when the offset
+     *           equals the number of bytes received so far; a chunk that ends within the bytes already
+     *           received is acknowledged without being written again, so repeating a chunk whose response was
+     *           lost is safe; any other offset is refused with an error stating how many bytes were received.
+     *           The first chunk (without `fileId`) must start at offset 0. A chunk arriving after the restore
+     *           already started only reports the state of the restore task.
      * }
      */
     public function __construct($data = NULL) {
@@ -183,9 +203,8 @@ class GrpcRestoreCatalogUnaryRequest extends \Google\Protobuf\Internal\Message
     /**
      * Total size of the complete backup file (bytes), as expected once all chunks have been
      * received; sent with every chunk. Once the bytes received so far reach exactly this size, the
-     * restore starts automatically. If more bytes are received than this, the server still returns
-     * a normal response for that (final) chunk and only afterwards discards the partial upload - an
-     * overshoot is not guaranteed to surface to the client as an error, so do not exceed it.
+     * restore starts automatically. If more bytes are received than this, the server discards the
+     * partial upload, cancels its restore task and answers the chunk with an error.
      *
      * Generated from protobuf field <code>int64 totalSizeInBytes = 4;</code>
      * @return int|string
@@ -198,9 +217,8 @@ class GrpcRestoreCatalogUnaryRequest extends \Google\Protobuf\Internal\Message
     /**
      * Total size of the complete backup file (bytes), as expected once all chunks have been
      * received; sent with every chunk. Once the bytes received so far reach exactly this size, the
-     * restore starts automatically. If more bytes are received than this, the server still returns
-     * a normal response for that (final) chunk and only afterwards discards the partial upload - an
-     * overshoot is not guaranteed to surface to the client as an error, so do not exceed it.
+     * restore starts automatically. If more bytes are received than this, the server discards the
+     * partial upload, cancels its restore task and answers the chunk with an error.
      *
      * Generated from protobuf field <code>int64 totalSizeInBytes = 4;</code>
      * @param int|string $var
@@ -213,6 +231,97 @@ class GrpcRestoreCatalogUnaryRequest extends \Google\Protobuf\Internal\Message
 
         return $this;
     }
+
+    /**
+     * Position within the backup file (bytes, 0-based) at which this chunk starts.
+     * If unset, the chunk is appended wherever the bytes received so far end - the behaviour of
+     * clients that predate this field. If set, the server appends the chunk only when the offset
+     * equals the number of bytes received so far; a chunk that ends within the bytes already
+     * received is acknowledged without being written again, so repeating a chunk whose response was
+     * lost is safe; any other offset is refused with an error stating how many bytes were received.
+     * The first chunk (without `fileId`) must start at offset 0. A chunk arriving after the restore
+     * already started only reports the state of the restore task.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Int64Value offset = 5;</code>
+     * @return \Google\Protobuf\Int64Value|null
+     */
+    public function getOffset()
+    {
+        return $this->offset;
+    }
+
+    public function hasOffset()
+    {
+        return isset($this->offset);
+    }
+
+    public function clearOffset()
+    {
+        unset($this->offset);
+    }
+
+    /**
+     * Returns the unboxed value from <code>getOffset()</code>
+
+     * Position within the backup file (bytes, 0-based) at which this chunk starts.
+     * If unset, the chunk is appended wherever the bytes received so far end - the behaviour of
+     * clients that predate this field. If set, the server appends the chunk only when the offset
+     * equals the number of bytes received so far; a chunk that ends within the bytes already
+     * received is acknowledged without being written again, so repeating a chunk whose response was
+     * lost is safe; any other offset is refused with an error stating how many bytes were received.
+     * The first chunk (without `fileId`) must start at offset 0. A chunk arriving after the restore
+     * already started only reports the state of the restore task.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Int64Value offset = 5;</code>
+     * @return int|string|null
+     */
+    public function getOffsetUnwrapped()
+    {
+        return $this->readWrapperValue("offset");
+    }
+
+    /**
+     * Position within the backup file (bytes, 0-based) at which this chunk starts.
+     * If unset, the chunk is appended wherever the bytes received so far end - the behaviour of
+     * clients that predate this field. If set, the server appends the chunk only when the offset
+     * equals the number of bytes received so far; a chunk that ends within the bytes already
+     * received is acknowledged without being written again, so repeating a chunk whose response was
+     * lost is safe; any other offset is refused with an error stating how many bytes were received.
+     * The first chunk (without `fileId`) must start at offset 0. A chunk arriving after the restore
+     * already started only reports the state of the restore task.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Int64Value offset = 5;</code>
+     * @param \Google\Protobuf\Int64Value $var
+     * @return $this
+     */
+    public function setOffset($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Protobuf\Int64Value::class);
+        $this->offset = $var;
+
+        return $this;
+    }
+
+    /**
+     * Sets the field by wrapping a primitive type in a Google\Protobuf\Int64Value object.
+
+     * Position within the backup file (bytes, 0-based) at which this chunk starts.
+     * If unset, the chunk is appended wherever the bytes received so far end - the behaviour of
+     * clients that predate this field. If set, the server appends the chunk only when the offset
+     * equals the number of bytes received so far; a chunk that ends within the bytes already
+     * received is acknowledged without being written again, so repeating a chunk whose response was
+     * lost is safe; any other offset is refused with an error stating how many bytes were received.
+     * The first chunk (without `fileId`) must start at offset 0. A chunk arriving after the restore
+     * already started only reports the state of the restore task.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Int64Value offset = 5;</code>
+     * @param int|string|null $var
+     * @return $this
+     */
+    public function setOffsetUnwrapped($var)
+    {
+        $this->writeWrapperValue("offset", $var);
+        return $this;}
 
 }
 

@@ -9,9 +9,9 @@ use Google\Protobuf\Internal\RepeatedField;
 use Google\Protobuf\Internal\GPBUtil;
 
 /**
- * A page or strip of entities, in one of three representations (references, full sealed entities, or
- * binary entities) depending on what the query's `require` block asked for. Only one representation is
- * populated per response and only one of the two pagination descriptors below is set, matching whichever
+ * A page or strip of entities, represented as references or full sealed entities depending on what the
+ * query's `require` block asked for. Only one representation is populated per response and only one of
+ * the two pagination descriptors below is set, matching whichever
  * paging requirement (`page()`/`strip()`) the query used.
  *
  * Generated from protobuf message <code>io.evitadb.externalApi.grpc.generated.GrpcDataChunk</code>
@@ -20,27 +20,18 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
 {
     /**
      * Entity references (type + primary key only, no content). Populated when the query's `require` block
-     * has no `entityFetch` requirement; `sealedEntities`/`binaryEntities` are then both empty.
+     * has no `entityFetch` requirement; `sealedEntities` is then empty.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReferences = 1;</code>
      */
     private $entityReferences;
     /**
-     * Fully fetched entities in structured (non-binary) form. Populated when `require` has an `entityFetch`
-     * requirement and the session is not using the binary storage format; `entityReferences`/`binaryEntities`
-     * are then both empty.
+     * Fully fetched entities in structured form. Populated when `require` has an `entityFetch`
+     * requirement; `entityReferences` is then empty.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntities = 2;</code>
      */
     private $sealedEntities;
-    /**
-     * Fully fetched entities in the server's binary storage format, for clients that decode entities
-     * themselves. Populated when `require` has an `entityFetch` requirement and the session uses the binary
-     * storage format; `entityReferences`/`sealedEntities` are then both empty.
-     *
-     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntities = 3;</code>
-     */
-    private $binaryEntities;
     /**
      * Total number of records matching the query across all pages/strips, not just this chunk's size.
      *
@@ -93,15 +84,10 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
      *
      *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference>|\Google\Protobuf\Internal\RepeatedField $entityReferences
      *           Entity references (type + primary key only, no content). Populated when the query's `require` block
-     *           has no `entityFetch` requirement; `sealedEntities`/`binaryEntities` are then both empty.
+     *           has no `entityFetch` requirement; `sealedEntities` is then empty.
      *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity>|\Google\Protobuf\Internal\RepeatedField $sealedEntities
-     *           Fully fetched entities in structured (non-binary) form. Populated when `require` has an `entityFetch`
-     *           requirement and the session is not using the binary storage format; `entityReferences`/`binaryEntities`
-     *           are then both empty.
-     *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity>|\Google\Protobuf\Internal\RepeatedField $binaryEntities
-     *           Fully fetched entities in the server's binary storage format, for clients that decode entities
-     *           themselves. Populated when `require` has an `entityFetch` requirement and the session uses the binary
-     *           storage format; `entityReferences`/`sealedEntities` are then both empty.
+     *           Fully fetched entities in structured form. Populated when `require` has an `entityFetch`
+     *           requirement; `entityReferences` is then empty.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcPaginatedList $paginatedList
      *           Set when the query used page-based paging (`page()`).
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcStripList $stripList
@@ -129,7 +115,7 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
 
     /**
      * Entity references (type + primary key only, no content). Populated when the query's `require` block
-     * has no `entityFetch` requirement; `sealedEntities`/`binaryEntities` are then both empty.
+     * has no `entityFetch` requirement; `sealedEntities` is then empty.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReferences = 1;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -141,7 +127,7 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
 
     /**
      * Entity references (type + primary key only, no content). Populated when the query's `require` block
-     * has no `entityFetch` requirement; `sealedEntities`/`binaryEntities` are then both empty.
+     * has no `entityFetch` requirement; `sealedEntities` is then empty.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReferences = 1;</code>
      * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference>|\Google\Protobuf\Internal\RepeatedField $var
@@ -156,9 +142,8 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Fully fetched entities in structured (non-binary) form. Populated when `require` has an `entityFetch`
-     * requirement and the session is not using the binary storage format; `entityReferences`/`binaryEntities`
-     * are then both empty.
+     * Fully fetched entities in structured form. Populated when `require` has an `entityFetch`
+     * requirement; `entityReferences` is then empty.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntities = 2;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -169,9 +154,8 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Fully fetched entities in structured (non-binary) form. Populated when `require` has an `entityFetch`
-     * requirement and the session is not using the binary storage format; `entityReferences`/`binaryEntities`
-     * are then both empty.
+     * Fully fetched entities in structured form. Populated when `require` has an `entityFetch`
+     * requirement; `entityReferences` is then empty.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntities = 2;</code>
      * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity>|\Google\Protobuf\Internal\RepeatedField $var
@@ -181,36 +165,6 @@ class GrpcDataChunk extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity::class);
         $this->sealedEntities = $arr;
-
-        return $this;
-    }
-
-    /**
-     * Fully fetched entities in the server's binary storage format, for clients that decode entities
-     * themselves. Populated when `require` has an `entityFetch` requirement and the session uses the binary
-     * storage format; `entityReferences`/`sealedEntities` are then both empty.
-     *
-     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntities = 3;</code>
-     * @return \Google\Protobuf\Internal\RepeatedField
-     */
-    public function getBinaryEntities()
-    {
-        return $this->binaryEntities;
-    }
-
-    /**
-     * Fully fetched entities in the server's binary storage format, for clients that decode entities
-     * themselves. Populated when `require` has an `entityFetch` requirement and the session uses the binary
-     * storage format; `entityReferences`/`sealedEntities` are then both empty.
-     *
-     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntities = 3;</code>
-     * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity>|\Google\Protobuf\Internal\RepeatedField $var
-     * @return $this
-     */
-    public function setBinaryEntities($var)
-    {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity::class);
-        $this->binaryEntities = $arr;
 
         return $this;
     }

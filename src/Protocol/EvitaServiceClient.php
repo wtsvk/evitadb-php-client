@@ -64,36 +64,6 @@ class EvitaServiceClient extends \Grpc\BaseStub {
     }
 
     /**
-     * Procedure used to create read-only session which will return data in binary format. Part of the Private API.
-     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionRequest $argument input argument
-     * @param array $metadata metadata
-     * @param array $options call options
-     * @return \Grpc\UnaryCall
-     */
-    public function CreateBinaryReadOnlySession(\Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionRequest $argument,
-      $metadata = [], $options = []) {
-        return $this->_simpleRequest('/io.evitadb.externalApi.grpc.generated.EvitaService/CreateBinaryReadOnlySession',
-        $argument,
-        ['\Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionResponse', 'decode'],
-        $metadata, $options);
-    }
-
-    /**
-     * Procedure used to create read-write session which will return data in binary format. Part of the Private API.
-     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionRequest $argument input argument
-     * @param array $metadata metadata
-     * @param array $options call options
-     * @return \Grpc\UnaryCall
-     */
-    public function CreateBinaryReadWriteSession(\Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionRequest $argument,
-      $metadata = [], $options = []) {
-        return $this->_simpleRequest('/io.evitadb.externalApi.grpc.generated.EvitaService/CreateBinaryReadWriteSession',
-        $argument,
-        ['\Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionResponse', 'decode'],
-        $metadata, $options);
-    }
-
-    /**
      * Procedure used to terminate existing session.
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcEvitaSessionTerminationRequest $argument input argument
      * @param array $metadata metadata

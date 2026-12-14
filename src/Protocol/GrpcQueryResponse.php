@@ -16,7 +16,7 @@ use Google\Protobuf\Internal\GPBUtil;
 class GrpcQueryResponse extends \Google\Protobuf\Internal\Message
 {
     /**
-     * The fetched page or strip of entities (in whichever of the three representations the query's
+     * The fetched page or strip of entities (in whichever of the two representations the query's
      * `require` block asked for - see `GrpcDataChunk`).
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcDataChunk recordPage = 1;</code>
@@ -38,7 +38,7 @@ class GrpcQueryResponse extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcDataChunk $recordPage
-     *           The fetched page or strip of entities (in whichever of the three representations the query's
+     *           The fetched page or strip of entities (in whichever of the two representations the query's
      *           `require` block asked for - see `GrpcDataChunk`).
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcExtraResults $extraResults
      *           Extra results computed by `require` constraints beyond the entity page itself (facet summary,
@@ -52,7 +52,7 @@ class GrpcQueryResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The fetched page or strip of entities (in whichever of the three representations the query's
+     * The fetched page or strip of entities (in whichever of the two representations the query's
      * `require` block asked for - see `GrpcDataChunk`).
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcDataChunk recordPage = 1;</code>
@@ -74,7 +74,7 @@ class GrpcQueryResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The fetched page or strip of entities (in whichever of the three representations the query's
+     * The fetched page or strip of entities (in whichever of the two representations the query's
      * `require` block asked for - see `GrpcDataChunk`).
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcDataChunk recordPage = 1;</code>

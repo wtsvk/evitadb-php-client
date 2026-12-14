@@ -25,24 +25,10 @@ class GrpcSessionType
      * Generated from protobuf enum <code>READ_WRITE = 1;</code>
      */
     const READ_WRITE = 1;
-    /**
-     * Read only session that returns all fetched entities in a form of a `BinaryEntity`, which has all of its data represented in a binary form. Should be used only in combination with evitaDB's Java driver.
-     *
-     * Generated from protobuf enum <code>BINARY_READ_ONLY = 2;</code>
-     */
-    const BINARY_READ_ONLY = 2;
-    /**
-     * Read write session that returns all fetched entities in a form of a `BinaryEntity`, which has all of its data represented in a binary form. Should be used only in combination with evitaDB's Java driver.
-     *
-     * Generated from protobuf enum <code>BINARY_READ_WRITE = 3;</code>
-     */
-    const BINARY_READ_WRITE = 3;
 
     private static $valueToName = [
         self::READ_ONLY => 'READ_ONLY',
         self::READ_WRITE => 'READ_WRITE',
-        self::BINARY_READ_ONLY => 'BINARY_READ_ONLY',
-        self::BINARY_READ_WRITE => 'BINARY_READ_WRITE',
     ];
 
     public static function name($value)

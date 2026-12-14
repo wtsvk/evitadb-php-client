@@ -19,7 +19,7 @@ class GrpcEntitySchema
         \GPBMetadata\Google\Protobuf\Wrappers::initOnce();
         $pool->internalAddGeneratedFile(
             '
-¬4
+•5
 GrpcEntitySchema.proto%io.evitadb.externalApi.grpc.generatedGrpcEnums.protogoogle/protobuf/wrappers.proto"⁄
 GrpcEntitySchema
 name (	
@@ -57,7 +57,7 @@ references (2G.io.evitadb.externalApi.grpc.generated.GrpcEntitySchema.Refere
 value (2:.io.evitadb.externalApi.grpc.generated.GrpcReferenceSchema:8ç
 SortableAttributeCompoundsEntry
 key (	Y
-value (2J.io.evitadb.externalApi.grpc.generated.GrpcSortableAttributeCompoundSchema:8"Ç
+value (2J.io.evitadb.externalApi.grpc.generated.GrpcSortableAttributeCompoundSchema:8"Â
 
 GrpcAttributeSchema
 name (	R
@@ -83,7 +83,8 @@ filterable (B
 uniqueGloballyInScopes (2N.io.evitadb.externalApi.grpc.generated.GrpcScopedGlobalAttributeUniquenessTypeR
 filterableInScopes (26.io.evitadb.externalApi.grpc.generated.GrpcEntityScopeP
 sortableInScopes (26.io.evitadb.externalApi.grpc.generated.GrpcEntityScopei
-conflictResolutionOverride (2E.io.evitadb.externalApi.grpc.generated.GrpcConflictResolutionOverride"Ÿ
+conflictResolutionOverride (2E.io.evitadb.externalApi.grpc.generated.GrpcConflictResolutionOverridea
+accelerated (2L.io.evitadb.externalApi.grpc.generated.GrpcScopedAttributeFilterAccelerators"Ÿ
 GrpcAssociatedDataSchema
 name (	1
 description (2.google.protobuf.StringValue7

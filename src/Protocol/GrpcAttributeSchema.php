@@ -204,6 +204,14 @@ class GrpcAttributeSchema extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcConflictResolutionOverride conflictResolutionOverride = 21;</code>
      */
     protected $conflictResolutionOverride = 0;
+    /**
+     * The optional accelerations the attribute's filter index maintains, per scope. Only scopes the attribute has a
+     * filter index in - i.e. is filterable or unique in - may appear here. An empty list - which is what an older
+     * server sends - means no acceleration anywhere.
+     *
+     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcScopedAttributeFilterAccelerators accelerated = 22;</code>
+     */
+    private $accelerated;
 
     /**
      * Constructor.
@@ -300,6 +308,10 @@ class GrpcAttributeSchema extends \Google\Protobuf\Internal\Message
      *     @type int $conflictResolutionOverride
      *           Contains the per-attribute override of the conflict resolution granularity. Defaults to inherited (follow the
      *           resolved conflict resolution).
+     *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcScopedAttributeFilterAccelerators>|\Google\Protobuf\Internal\RepeatedField $accelerated
+     *           The optional accelerations the attribute's filter index maintains, per scope. Only scopes the attribute has a
+     *           filter index in - i.e. is filterable or unique in - may appear here. An empty list - which is what an older
+     *           server sends - means no acceleration anywhere.
      * }
      */
     public function __construct($data = NULL) {
@@ -1049,6 +1061,36 @@ class GrpcAttributeSchema extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Wtsvk\EvitaDbClient\Protocol\GrpcConflictResolutionOverride::class);
         $this->conflictResolutionOverride = $var;
+
+        return $this;
+    }
+
+    /**
+     * The optional accelerations the attribute's filter index maintains, per scope. Only scopes the attribute has a
+     * filter index in - i.e. is filterable or unique in - may appear here. An empty list - which is what an older
+     * server sends - means no acceleration anywhere.
+     *
+     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcScopedAttributeFilterAccelerators accelerated = 22;</code>
+     * @return \Google\Protobuf\Internal\RepeatedField
+     */
+    public function getAccelerated()
+    {
+        return $this->accelerated;
+    }
+
+    /**
+     * The optional accelerations the attribute's filter index maintains, per scope. Only scopes the attribute has a
+     * filter index in - i.e. is filterable or unique in - may appear here. An empty list - which is what an older
+     * server sends - means no acceleration anywhere.
+     *
+     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcScopedAttributeFilterAccelerators accelerated = 22;</code>
+     * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcScopedAttributeFilterAccelerators>|\Google\Protobuf\Internal\RepeatedField $var
+     * @return $this
+     */
+    public function setAccelerated($var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Wtsvk\EvitaDbClient\Protocol\GrpcScopedAttributeFilterAccelerators::class);
+        $this->accelerated = $arr;
 
         return $this;
     }

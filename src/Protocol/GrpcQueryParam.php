@@ -102,10 +102,16 @@ class GrpcQueryParam extends \Google\Protobuf\Internal\Message
      *     @type int $facetGroupRelationLevel
      *           Binds a `GrpcFacetGroupRelationLevel` enum parameter into the query, used by facet summary
      *           impact calculation to select whether the relation applies between facets in the same group or
-     *           across different groups/references.
+     *           across different groups of the same reference.
      *     @type int $traversalMode
      *           Binds a `GrpcTraversalMode` enum parameter into the query, used by the
      *           `traverseByEntityProperty` ordering constraint to select depth-first or breadth-first traversal.
+     *     @type int $hierarchyParentsBehaviour
+     *           Binds a `GrpcHierarchyParentsBehaviour` enum parameter into the query, used by the `hierarchyContent`
+     *           requirement to select what happens to an ancestor whose requested body cannot be materialized - whether the
+     *           parent chain is cut below it, or continues above it with that ancestor reported as a bodyless pointer.
+     *           A query that leaves the argument out simply carries no placeholder for it, so no entry of this arm is sent at
+     *           all and the requirement keeps its own default, `MATCHING`.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcStringArray $stringArrayValue
      *           Binds a list of string parameters into the query, e.g. used with `inSet`-style constraints such
      *           as `attributeInSet` over string-typed attributes.
@@ -1009,7 +1015,7 @@ class GrpcQueryParam extends \Google\Protobuf\Internal\Message
     /**
      * Binds a `GrpcFacetGroupRelationLevel` enum parameter into the query, used by facet summary
      * impact calculation to select whether the relation applies between facets in the same group or
-     * across different groups/references.
+     * across different groups of the same reference.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcFacetGroupRelationLevel facetGroupRelationLevel = 26;</code>
      * @return int
@@ -1027,7 +1033,7 @@ class GrpcQueryParam extends \Google\Protobuf\Internal\Message
     /**
      * Binds a `GrpcFacetGroupRelationLevel` enum parameter into the query, used by facet summary
      * impact calculation to select whether the relation applies between facets in the same group or
-     * across different groups/references.
+     * across different groups of the same reference.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcFacetGroupRelationLevel facetGroupRelationLevel = 26;</code>
      * @param int $var
@@ -1070,6 +1076,45 @@ class GrpcQueryParam extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Wtsvk\EvitaDbClient\Protocol\GrpcTraversalMode::class);
         $this->writeOneof(27, $var);
+
+        return $this;
+    }
+
+    /**
+     * Binds a `GrpcHierarchyParentsBehaviour` enum parameter into the query, used by the `hierarchyContent`
+     * requirement to select what happens to an ancestor whose requested body cannot be materialized - whether the
+     * parent chain is cut below it, or continues above it with that ancestor reported as a bodyless pointer.
+     * A query that leaves the argument out simply carries no placeholder for it, so no entry of this arm is sent at
+     * all and the requirement keeps its own default, `MATCHING`.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcHierarchyParentsBehaviour hierarchyParentsBehaviour = 28;</code>
+     * @return int
+     */
+    public function getHierarchyParentsBehaviour()
+    {
+        return $this->readOneof(28);
+    }
+
+    public function hasHierarchyParentsBehaviour()
+    {
+        return $this->hasOneof(28);
+    }
+
+    /**
+     * Binds a `GrpcHierarchyParentsBehaviour` enum parameter into the query, used by the `hierarchyContent`
+     * requirement to select what happens to an ancestor whose requested body cannot be materialized - whether the
+     * parent chain is cut below it, or continues above it with that ancestor reported as a bodyless pointer.
+     * A query that leaves the argument out simply carries no placeholder for it, so no entry of this arm is sent at
+     * all and the requirement keeps its own default, `MATCHING`.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcHierarchyParentsBehaviour hierarchyParentsBehaviour = 28;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setHierarchyParentsBehaviour($var)
+    {
+        GPBUtil::checkEnum($var, \Wtsvk\EvitaDbClient\Protocol\GrpcHierarchyParentsBehaviour::class);
+        $this->writeOneof(28, $var);
 
         return $this;
     }

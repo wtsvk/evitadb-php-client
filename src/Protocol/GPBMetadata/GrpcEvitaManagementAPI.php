@@ -17,11 +17,12 @@ class GrpcEvitaManagementAPI
         \GPBMetadata\Google\Protobuf\GPBEmpty::initOnce();
         \Wtsvk\EvitaDbClient\Protocol\GPBMetadata\GrpcEnums::initOnce();
         \Wtsvk\EvitaDbClient\Protocol\GPBMetadata\GrpcEvitaDataTypes::initOnce();
+        \Wtsvk\EvitaDbClient\Protocol\GPBMetadata\GrpcStatistics::initOnce();
         \GPBMetadata\Google\Protobuf\Wrappers::initOnce();
         $pool->internalAddGeneratedFile(
             '
-Ú2
-GrpcEvitaManagementAPI.proto%io.evitadb.externalApi.grpc.generatedGrpcEnums.protoGrpcEvitaDataTypes.protogoogle/protobuf/wrappers.proto"Ú
+ÜO
+GrpcEvitaManagementAPI.proto%io.evitadb.externalApi.grpc.generatedGrpcEnums.protoGrpcEvitaDataTypes.protoGrpcStatistics.protogoogle/protobuf/wrappers.proto"Ú
 GrpcEvitaServerStatusResponse
 version (	L
 	startedAt (29.io.evitadb.externalApi.grpc.generated.GrpcOffsetDateTime
@@ -60,17 +61,70 @@ catalogsOk (BP
 trafficRecordingEnabled (
 queryCacheEnabled ("}
 "GrpcEvitaCatalogStatisticsResponseW
-catalogStatistics (2<.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatistics"D
+catalogStatistics (2<.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatistics"–
+$GrpcCatalogStatisticsSnapshotRequest
+catalogName (	Y
+
+components (2E.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsComponent"ˆ
+%GrpcCatalogStatisticsSnapshotResponse_
+catalogStatistics (2D.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsSnapshot"„
+\'GrpcAllCatalogStatisticsSnapshotRequestY
+
+components (2E.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsComponent"‹
+(GrpcAllCatalogStatisticsSnapshotResponse_
+catalogStatistics (2D.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsSnapshot"³
+-GrpcEntityCollectionStatisticsSnapshotRequest
+catalogName (	
+
+entityType (	Y
+
+components (2E.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsComponent"Õ
+GrpcIndexBrowseRequest
+catalogName (	0
+
+entityType (2.google.protobuf.StringValue
+
+pageNumber (
+pageSize (P
+ordering (2>.io.evitadb.externalApi.grpc.generated.GrpcIndexBrowseOrderingL
+	direction	 (29.io.evitadb.externalApi.grpc.generated.GrpcOrderDirectionN
+
+indexTypes (2:.io.evitadb.externalApi.grpc.generated.GrpcEntityIndexTypeF
+scopes (26.io.evitadb.externalApi.grpc.generated.GrpcEntityScope
+referenceNames (	"»
+GrpcIndexBrowseResponse
+catalogVersion (
+
+pageNumber (
+pageSize (
+totalRecordCount (H
+indexes (27.io.evitadb.externalApi.grpc.generated.GrpcBrowsedIndex"x
+GrpcIndexDetailRequest
+catalogName (	0
+
+entityType (2.google.protobuf.StringValue
+indexPrimaryKey ("f
+GrpcIndexDetailResponseK
+indexDetail (26.io.evitadb.externalApi.grpc.generated.GrpcIndexDetail"i
+ GrpcSchemaCapabilityUsageRequest
+catalogName (	0
+
+entityType (2.google.protobuf.StringValue"{
+!GrpcSchemaCapabilityUsageResponseV
+capabilities (2@.io.evitadb.externalApi.grpc.generated.GrpcSchemaCapabilityUsage"£
+.GrpcEntityCollectionStatisticsSnapshotResponseq
+entityCollectionStatistics (2M.io.evitadb.externalApi.grpc.generated.GrpcEntityCollectionStatisticsSnapshot"D
 GrpcRestoreCatalogRequest
 catalogName (	
 
-backupFile ("¤
+backupFile ("Ñ
 GrpcRestoreCatalogUnaryRequest
 catalogName (	
 
 backupFile (?
 fileId (2/.io.evitadb.externalApi.grpc.generated.GrpcUuid
-totalSizeInBytes ("
+totalSizeInBytes (+
+offset (2.google.protobuf.Int64Value"
 \'GrpcRestoreCatalogFromServerFileRequest
 catalogName (	?
 fileId (2/.io.evitadb.externalApi.grpc.generated.GrpcUuid"o
@@ -80,7 +134,15 @@ backupFile (?
 GrpcRestoreCatalogUnaryResponse
 read (?
 fileId (2/.io.evitadb.externalApi.grpc.generated.GrpcUuidC
-task (25.io.evitadb.externalApi.grpc.generated.GrpcTaskStatus"È
+task (25.io.evitadb.externalApi.grpc.generated.GrpcTaskStatus"ö
+"GrpcRestoreCatalogToVersionRequest
+catalogName (	M
+
+pastMoment (29.io.evitadb.externalApi.grpc.generated.GrpcOffsetDateTime3
+catalogVersion (2.google.protobuf.Int64Value7
+targetCatalogName (2.google.protobuf.StringValue"j
+#GrpcRestoreCatalogToVersionResponseC
+task (25.io.evitadb.externalApi.grpc.generated.GrpcTaskStatus"È
 GrpcTaskStatusesRequest
 
 pageNumber (
@@ -138,15 +200,22 @@ pageNumber (E
 classifier (	
 words (	"l
 GrpcReservedKeywordsResponseL
-keywords (2:.io.evitadb.externalApi.grpc.generated.GrpcReservedKeyword2ø
+keywords (2:.io.evitadb.externalApi.grpc.generated.GrpcReservedKeyword2Ý
 EvitaManagementServicel
 ServerStatus.google.protobuf.EmptyD.io.evitadb.externalApi.grpc.generated.GrpcEvitaServerStatusResponseq
 GetConfiguration.google.protobuf.EmptyE.io.evitadb.externalApi.grpc.generated.GrpcEvitaConfigurationResponses
-GetEngineSettings.google.protobuf.EmptyF.io.evitadb.externalApi.grpc.generated.GrpcEvitaEngineSettingsResponsey
-GetCatalogStatistics.google.protobuf.EmptyI.io.evitadb.externalApi.grpc.generated.GrpcEvitaCatalogStatisticsResponse—
+GetEngineSettings.google.protobuf.EmptyF.io.evitadb.externalApi.grpc.generated.GrpcEvitaEngineSettingsResponse~
+GetCatalogStatistics.google.protobuf.EmptyI.io.evitadb.externalApi.grpc.generated.GrpcEvitaCatalogStatisticsResponse"ˆ¹
+GetCatalogStatisticsSnapshotK.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsSnapshotRequestL.io.evitadb.externalApi.grpc.generated.GrpcCatalogStatisticsSnapshotResponseÃ
+ GetAllCatalogStatisticsSnapshotsN.io.evitadb.externalApi.grpc.generated.GrpcAllCatalogStatisticsSnapshotRequestO.io.evitadb.externalApi.grpc.generated.GrpcAllCatalogStatisticsSnapshotResponseÔ
+%GetEntityCollectionStatisticsSnapshotT.io.evitadb.externalApi.grpc.generated.GrpcEntityCollectionStatisticsSnapshotRequestU.io.evitadb.externalApi.grpc.generated.GrpcEntityCollectionStatisticsSnapshotResponseŽ
+BrowseIndexes=.io.evitadb.externalApi.grpc.generated.GrpcIndexBrowseRequest>.io.evitadb.externalApi.grpc.generated.GrpcIndexBrowseResponse
+GetIndexDetail=.io.evitadb.externalApi.grpc.generated.GrpcIndexDetailRequest>.io.evitadb.externalApi.grpc.generated.GrpcIndexDetailResponse®
+ListSchemaCapabilityUsageG.io.evitadb.externalApi.grpc.generated.GrpcSchemaCapabilityUsageRequestH.io.evitadb.externalApi.grpc.generated.GrpcSchemaCapabilityUsageResponse—
 RestoreCatalog@.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogRequestA.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogResponse(¤
 RestoreCatalogUnaryE.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogUnaryRequestF.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogUnaryResponse±
-RestoreCatalogFromServerFileN.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogFromServerFileRequestA.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogResponse“
+RestoreCatalogFromServerFileN.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogFromServerFileRequestA.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogResponse°
+RestoreCatalogToVersionI.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogToVersionRequestJ.io.evitadb.externalApi.grpc.generated.GrpcRestoreCatalogToVersionResponse“
 ListTaskStatuses>.io.evitadb.externalApi.grpc.generated.GrpcTaskStatusesRequest?.io.evitadb.externalApi.grpc.generated.GrpcTaskStatusesResponseŒ
 GetTaskStatus<.io.evitadb.externalApi.grpc.generated.GrpcTaskStatusRequest=.io.evitadb.externalApi.grpc.generated.GrpcTaskStatusResponse¤
 GetTaskStatusesG.io.evitadb.externalApi.grpc.generated.GrpcSpecifiedTaskStatusesRequestH.io.evitadb.externalApi.grpc.generated.GrpcSpecifiedTaskStatusesResponse‰
