@@ -16,7 +16,8 @@ use Google\Protobuf\Internal\GPBUtil;
 class GrpcCloseRequest extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Contains the requested commit behaviour
+     * Contains the requested commit behaviour. If omitted, the server uses the proto3 zero value,
+     * `WAIT_FOR_CONFLICT_RESOLUTION`.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcCommitBehavior commitBehaviour = 1;</code>
      */
@@ -43,7 +44,8 @@ class GrpcCloseRequest extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type int $commitBehaviour
-     *           Contains the requested commit behaviour
+     *           Contains the requested commit behaviour. If omitted, the server uses the proto3 zero value,
+     *           `WAIT_FOR_CONFLICT_RESOLUTION`.
      *     @type string $catalogName
      *           Name of the catalog to which the session relates.
      *     @type bool $rollback
@@ -58,7 +60,8 @@ class GrpcCloseRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Contains the requested commit behaviour
+     * Contains the requested commit behaviour. If omitted, the server uses the proto3 zero value,
+     * `WAIT_FOR_CONFLICT_RESOLUTION`.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcCommitBehavior commitBehaviour = 1;</code>
      * @return int
@@ -69,7 +72,8 @@ class GrpcCloseRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Contains the requested commit behaviour
+     * Contains the requested commit behaviour. If omitted, the server uses the proto3 zero value,
+     * `WAIT_FOR_CONFLICT_RESOLUTION`.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcCommitBehavior commitBehaviour = 1;</code>
      * @param int $var

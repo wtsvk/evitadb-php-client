@@ -46,6 +46,22 @@ class GrpcRegisterChangeCatalogCaptureRequest extends \Google\Protobuf\Internal\
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcChangeCaptureContent content = 4;</code>
      */
     protected $content = 0;
+    /**
+     * Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - together they form the
+     * resume position of a consumer continuing a stream it consumed before. Catalog versions mean something only
+     * within one incarnation: replacing, restoring or duplicating a catalog starts a different version sequence
+     * under the same name, and a position from the previous one would otherwise wait - silently, with heartbeats
+     * flowing - for a version the new catalog may reach much later. When set and the session's catalog is a
+     * different incarnation, the stream fails before its acknowledgement with
+     * `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`). If unset, no identity is
+     * checked; a `sinceVersion` more than one version past the catalog is refused either way (reason
+     * `AHEAD_OF_CATALOG`). Servers that predate this field ignore it - a client recognises such a server by the
+     * absence of `GrpcRegisterChangeCatalogCaptureResponse.catalogId` on the acknowledgement and has to compare
+     * the identity itself.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     */
+    protected $catalogId = null;
 
     /**
      * Constructor.
@@ -67,6 +83,18 @@ class GrpcRegisterChangeCatalogCaptureRequest extends \Google\Protobuf\Internal\
      *     @type int $content
      *           Whether delivered captures carry only mutation headers (`CHANGE_HEADER`, the default - proto3 zero
      *           value - when this field is left unset) or full mutation bodies (`CHANGE_BODY`).
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $catalogId
+     *           Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - together they form the
+     *           resume position of a consumer continuing a stream it consumed before. Catalog versions mean something only
+     *           within one incarnation: replacing, restoring or duplicating a catalog starts a different version sequence
+     *           under the same name, and a position from the previous one would otherwise wait - silently, with heartbeats
+     *           flowing - for a version the new catalog may reach much later. When set and the session's catalog is a
+     *           different incarnation, the stream fails before its acknowledgement with
+     *           `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`). If unset, no identity is
+     *           checked; a `sinceVersion` more than one version past the catalog is refused either way (reason
+     *           `AHEAD_OF_CATALOG`). Servers that predate this field ignore it - a client recognises such a server by the
+     *           absence of `GrpcRegisterChangeCatalogCaptureResponse.catalogId` on the acknowledgement and has to compare
+     *           the identity itself.
      * }
      */
     public function __construct($data = NULL) {
@@ -268,6 +296,62 @@ class GrpcRegisterChangeCatalogCaptureRequest extends \Google\Protobuf\Internal\
     {
         GPBUtil::checkEnum($var, \Wtsvk\EvitaDbClient\Protocol\GrpcChangeCaptureContent::class);
         $this->content = $var;
+
+        return $this;
+    }
+
+    /**
+     * Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - together they form the
+     * resume position of a consumer continuing a stream it consumed before. Catalog versions mean something only
+     * within one incarnation: replacing, restoring or duplicating a catalog starts a different version sequence
+     * under the same name, and a position from the previous one would otherwise wait - silently, with heartbeats
+     * flowing - for a version the new catalog may reach much later. When set and the session's catalog is a
+     * different incarnation, the stream fails before its acknowledgement with
+     * `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`). If unset, no identity is
+     * checked; a `sinceVersion` more than one version past the catalog is refused either way (reason
+     * `AHEAD_OF_CATALOG`). Servers that predate this field ignore it - a client recognises such a server by the
+     * absence of `GrpcRegisterChangeCatalogCaptureResponse.catalogId` on the acknowledgement and has to compare
+     * the identity itself.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcUuid|null
+     */
+    public function getCatalogId()
+    {
+        return $this->catalogId;
+    }
+
+    public function hasCatalogId()
+    {
+        return isset($this->catalogId);
+    }
+
+    public function clearCatalogId()
+    {
+        unset($this->catalogId);
+    }
+
+    /**
+     * Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - together they form the
+     * resume position of a consumer continuing a stream it consumed before. Catalog versions mean something only
+     * within one incarnation: replacing, restoring or duplicating a catalog starts a different version sequence
+     * under the same name, and a position from the previous one would otherwise wait - silently, with heartbeats
+     * flowing - for a version the new catalog may reach much later. When set and the session's catalog is a
+     * different incarnation, the stream fails before its acknowledgement with
+     * `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`). If unset, no identity is
+     * checked; a `sinceVersion` more than one version past the catalog is refused either way (reason
+     * `AHEAD_OF_CATALOG`). Servers that predate this field ignore it - a client recognises such a server by the
+     * absence of `GrpcRegisterChangeCatalogCaptureResponse.catalogId` on the acknowledgement and has to compare
+     * the identity itself.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $var
+     * @return $this
+     */
+    public function setCatalogId($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcUuid::class);
+        $this->catalogId = $var;
 
         return $this;
     }

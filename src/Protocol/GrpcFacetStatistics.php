@@ -34,7 +34,10 @@ class GrpcFacetStatistics extends \Google\Protobuf\Internal\Message
      */
     protected $requested = false;
     /**
-     * Contains number of distinct entities in the response that possess of this reference.
+     * Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     * this reference under the group of the statistics - or, when the query negates the group, that do not possess it
+     * under that group. A facet referenced under several groups is listed in each of them, and each entry counts only
+     * the entities referencing the facet (or, in a negated group, not referencing it) under its own group.
      *
      * Generated from protobuf field <code>int32 count = 4;</code>
      */
@@ -75,7 +78,10 @@ class GrpcFacetStatistics extends \Google\Protobuf\Internal\Message
      *     @type bool $requested
      *           Contains TRUE if the facet was part of the query filtering constraints.
      *     @type int $count
-     *           Contains number of distinct entities in the response that possess of this reference.
+     *           Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     *           this reference under the group of the statistics - or, when the query negates the group, that do not possess it
+     *           under that group. A facet referenced under several groups is listed in each of them, and each entry counts only
+     *           the entities referencing the facet (or, in a negated group, not referencing it) under its own group.
      *     @type \Google\Protobuf\Int32Value $impact
      *           This field is not null only when this facet is not requested.
      *           Contains projected impact on the current response if this facet is also requested in filtering constraints.
@@ -192,7 +198,10 @@ class GrpcFacetStatistics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Contains number of distinct entities in the response that possess of this reference.
+     * Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     * this reference under the group of the statistics - or, when the query negates the group, that do not possess it
+     * under that group. A facet referenced under several groups is listed in each of them, and each entry counts only
+     * the entities referencing the facet (or, in a negated group, not referencing it) under its own group.
      *
      * Generated from protobuf field <code>int32 count = 4;</code>
      * @return int
@@ -203,7 +212,10 @@ class GrpcFacetStatistics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Contains number of distinct entities in the response that possess of this reference.
+     * Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     * this reference under the group of the statistics - or, when the query negates the group, that do not possess it
+     * under that group. A facet referenced under several groups is listed in each of them, and each entry counts only
+     * the entities referencing the facet (or, in a negated group, not referencing it) under its own group.
      *
      * Generated from protobuf field <code>int32 count = 4;</code>
      * @param int $var

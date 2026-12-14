@@ -50,15 +50,19 @@ class GrpcHistogram extends \Google\Protobuf\Internal\Message
      */
     private $buckets;
     /**
-     * Referenced entity whose value anchors the minimum bucket of the histogram. Populated only for
-     * reference-scope histograms when an entity fetch is requested for the associated reference.
+     * Referenced entity whose value anchors the minimum bucket of the histogram. Set only on histograms computed over
+     * references, together with `maxReferencedEntity`, when both bounds resolve to referenced entities that can be
+     * loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     * entity's identity and standard metadata when it requests none.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity minReferencedEntity = 5;</code>
      */
     protected $minReferencedEntity = null;
     /**
-     * Referenced entity whose value anchors the maximum bucket of the histogram. Populated only for
-     * reference-scope histograms when an entity fetch is requested for the associated reference.
+     * Referenced entity whose value anchors the maximum bucket of the histogram. Set only on histograms computed over
+     * references, together with `minReferencedEntity`, when both bounds resolve to referenced entities that can be
+     * loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     * entity's identity and standard metadata when it requests none.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity maxReferencedEntity = 6;</code>
      */
@@ -84,11 +88,15 @@ class GrpcHistogram extends \Google\Protobuf\Internal\Message
      *           Returns histogram buckets that represents a tuple of occurrence count and the minimal threshold of the bucket
      *           values.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $minReferencedEntity
-     *           Referenced entity whose value anchors the minimum bucket of the histogram. Populated only for
-     *           reference-scope histograms when an entity fetch is requested for the associated reference.
+     *           Referenced entity whose value anchors the minimum bucket of the histogram. Set only on histograms computed over
+     *           references, together with `maxReferencedEntity`, when both bounds resolve to referenced entities that can be
+     *           loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     *           entity's identity and standard metadata when it requests none.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $maxReferencedEntity
-     *           Referenced entity whose value anchors the maximum bucket of the histogram. Populated only for
-     *           reference-scope histograms when an entity fetch is requested for the associated reference.
+     *           Referenced entity whose value anchors the maximum bucket of the histogram. Set only on histograms computed over
+     *           references, together with `minReferencedEntity`, when both bounds resolve to referenced entities that can be
+     *           loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     *           entity's identity and standard metadata when it requests none.
      * }
      */
     public function __construct($data = NULL) {
@@ -231,8 +239,10 @@ class GrpcHistogram extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Referenced entity whose value anchors the minimum bucket of the histogram. Populated only for
-     * reference-scope histograms when an entity fetch is requested for the associated reference.
+     * Referenced entity whose value anchors the minimum bucket of the histogram. Set only on histograms computed over
+     * references, together with `maxReferencedEntity`, when both bounds resolve to referenced entities that can be
+     * loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     * entity's identity and standard metadata when it requests none.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity minReferencedEntity = 5;</code>
      * @return \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity|null
@@ -253,8 +263,10 @@ class GrpcHistogram extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Referenced entity whose value anchors the minimum bucket of the histogram. Populated only for
-     * reference-scope histograms when an entity fetch is requested for the associated reference.
+     * Referenced entity whose value anchors the minimum bucket of the histogram. Set only on histograms computed over
+     * references, together with `maxReferencedEntity`, when both bounds resolve to referenced entities that can be
+     * loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     * entity's identity and standard metadata when it requests none.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity minReferencedEntity = 5;</code>
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $var
@@ -269,8 +281,10 @@ class GrpcHistogram extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Referenced entity whose value anchors the maximum bucket of the histogram. Populated only for
-     * reference-scope histograms when an entity fetch is requested for the associated reference.
+     * Referenced entity whose value anchors the maximum bucket of the histogram. Set only on histograms computed over
+     * references, together with `minReferencedEntity`, when both bounds resolve to referenced entities that can be
+     * loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     * entity's identity and standard metadata when it requests none.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity maxReferencedEntity = 6;</code>
      * @return \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity|null
@@ -291,8 +305,10 @@ class GrpcHistogram extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Referenced entity whose value anchors the maximum bucket of the histogram. Populated only for
-     * reference-scope histograms when an entity fetch is requested for the associated reference.
+     * Referenced entity whose value anchors the maximum bucket of the histogram. Set only on histograms computed over
+     * references, together with `minReferencedEntity`, when both bounds resolve to referenced entities that can be
+     * loaded; otherwise both are unset. Carries the content the histogram's entity fetch requests, or only the
+     * entity's identity and standard metadata when it requests none.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity maxReferencedEntity = 6;</code>
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $var

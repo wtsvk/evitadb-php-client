@@ -11,11 +11,10 @@ use Google\Protobuf\Internal\GPBUtil;
 /**
  * Response for a query executed via QueryList, i.e. expecting a flat list of matching entities (no paging
  * metadata - use plain `Query` via `GrpcQueryResponse` if paging is needed). Exactly one of
- * `entityReferences`/`sealedEntities`/`binaryEntities` is the active field, chosen the same way as in
+ * `entityReferences`/`sealedEntities` is the active field, chosen the same way as in
  * `GrpcDataChunk`: no `entityFetch` requirement in the query's `require` block selects `entityReferences`;
- * an `entityFetch` requirement selects `sealedEntities` (structured form) or `binaryEntities` (binary
- * storage form), depending on whether the session uses the binary storage format. The other two fields are
- * always left empty; note the active field is itself also empty when zero entities matched.
+ * an `entityFetch` requirement selects `sealedEntities`. The other field is always left empty;
+ * note the active field is itself also empty when zero entities matched.
  *
  * Generated from protobuf message <code>io.evitadb.externalApi.grpc.generated.GrpcQueryListResponse</code>
  */
@@ -23,25 +22,18 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
 {
     /**
      * Matched entities as references (type + primary key only). See the message-level comment for when this
-     * field (vs. the other two) is the active one.
+     * field (vs. the other) is the active one.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReferences = 1;</code>
      */
     private $entityReferences;
     /**
-     * Matched entities, fully fetched in structured (non-binary) form. See the message-level comment for
-     * when this field (vs. the other two) is the active one.
+     * Matched entities, fully fetched in structured form. See the message-level comment for
+     * when this field (vs. the other) is the active one.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntities = 2;</code>
      */
     private $sealedEntities;
-    /**
-     * Matched entities, fully fetched in the server's binary storage format. See the message-level comment
-     * for when this field (vs. the other two) is the active one.
-     *
-     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntities = 3;</code>
-     */
-    private $binaryEntities;
 
     /**
      * Constructor.
@@ -51,13 +43,10 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference>|\Google\Protobuf\Internal\RepeatedField $entityReferences
      *           Matched entities as references (type + primary key only). See the message-level comment for when this
-     *           field (vs. the other two) is the active one.
+     *           field (vs. the other) is the active one.
      *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity>|\Google\Protobuf\Internal\RepeatedField $sealedEntities
-     *           Matched entities, fully fetched in structured (non-binary) form. See the message-level comment for
-     *           when this field (vs. the other two) is the active one.
-     *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity>|\Google\Protobuf\Internal\RepeatedField $binaryEntities
-     *           Matched entities, fully fetched in the server's binary storage format. See the message-level comment
-     *           for when this field (vs. the other two) is the active one.
+     *           Matched entities, fully fetched in structured form. See the message-level comment for
+     *           when this field (vs. the other) is the active one.
      * }
      */
     public function __construct($data = NULL) {
@@ -67,7 +56,7 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
 
     /**
      * Matched entities as references (type + primary key only). See the message-level comment for when this
-     * field (vs. the other two) is the active one.
+     * field (vs. the other) is the active one.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReferences = 1;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -79,7 +68,7 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
 
     /**
      * Matched entities as references (type + primary key only). See the message-level comment for when this
-     * field (vs. the other two) is the active one.
+     * field (vs. the other) is the active one.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReferences = 1;</code>
      * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference>|\Google\Protobuf\Internal\RepeatedField $var
@@ -94,8 +83,8 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Matched entities, fully fetched in structured (non-binary) form. See the message-level comment for
-     * when this field (vs. the other two) is the active one.
+     * Matched entities, fully fetched in structured form. See the message-level comment for
+     * when this field (vs. the other) is the active one.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntities = 2;</code>
      * @return \Google\Protobuf\Internal\RepeatedField
@@ -106,8 +95,8 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Matched entities, fully fetched in structured (non-binary) form. See the message-level comment for
-     * when this field (vs. the other two) is the active one.
+     * Matched entities, fully fetched in structured form. See the message-level comment for
+     * when this field (vs. the other) is the active one.
      *
      * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntities = 2;</code>
      * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity>|\Google\Protobuf\Internal\RepeatedField $var
@@ -117,34 +106,6 @@ class GrpcQueryListResponse extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity::class);
         $this->sealedEntities = $arr;
-
-        return $this;
-    }
-
-    /**
-     * Matched entities, fully fetched in the server's binary storage format. See the message-level comment
-     * for when this field (vs. the other two) is the active one.
-     *
-     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntities = 3;</code>
-     * @return \Google\Protobuf\Internal\RepeatedField
-     */
-    public function getBinaryEntities()
-    {
-        return $this->binaryEntities;
-    }
-
-    /**
-     * Matched entities, fully fetched in the server's binary storage format. See the message-level comment
-     * for when this field (vs. the other two) is the active one.
-     *
-     * Generated from protobuf field <code>repeated .io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntities = 3;</code>
-     * @param array<\Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity>|\Google\Protobuf\Internal\RepeatedField $var
-     * @return $this
-     */
-    public function setBinaryEntities($var)
-    {
-        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity::class);
-        $this->binaryEntities = $arr;
 
         return $this;
     }

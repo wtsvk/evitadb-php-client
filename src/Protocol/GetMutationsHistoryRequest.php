@@ -55,6 +55,19 @@ class GetMutationsHistoryRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcChangeCaptureContent content = 4;</code>
      */
     protected $content = 0;
+    /**
+     * Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - the `catalogId` a client
+     * stored together with the position. Catalog versions mean something only within one incarnation: replacing,
+     * restoring or duplicating a catalog starts a different version sequence under the same name. When set and
+     * the session's catalog is a different incarnation, the stream fails with
+     * `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`) instead of streaming an
+     * unrelated version sequence - or, for a version the new incarnation has not reached yet, an empty one. If
+     * unset, no identity is checked. The streamed captures do not carry the identity themselves; it is the
+     * `catalogId` of the session the request was sent in.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     */
+    protected $catalogId = null;
 
     /**
      * Constructor.
@@ -82,6 +95,15 @@ class GetMutationsHistoryRequest extends \Google\Protobuf\Internal\Message
      *           when this field is left unset) or full mutation bodies (`CHANGE_BODY`). Only `CHANGE_BODY` carries
      *           enough information (e.g. `mutationCount` on the transaction header) to verify a transaction was
      *           received in full.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $catalogId
+     *           Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - the `catalogId` a client
+     *           stored together with the position. Catalog versions mean something only within one incarnation: replacing,
+     *           restoring or duplicating a catalog starts a different version sequence under the same name. When set and
+     *           the session's catalog is a different incarnation, the stream fails with
+     *           `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`) instead of streaming an
+     *           unrelated version sequence - or, for a version the new incarnation has not reached yet, an empty one. If
+     *           unset, no identity is checked. The streamed captures do not carry the identity themselves; it is the
+     *           `catalogId` of the session the request was sent in.
      * }
      */
     public function __construct($data = NULL) {
@@ -303,6 +325,56 @@ class GetMutationsHistoryRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Wtsvk\EvitaDbClient\Protocol\GrpcChangeCaptureContent::class);
         $this->content = $var;
+
+        return $this;
+    }
+
+    /**
+     * Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - the `catalogId` a client
+     * stored together with the position. Catalog versions mean something only within one incarnation: replacing,
+     * restoring or duplicating a catalog starts a different version sequence under the same name. When set and
+     * the session's catalog is a different incarnation, the stream fails with
+     * `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`) instead of streaming an
+     * unrelated version sequence - or, for a version the new incarnation has not reached yet, an empty one. If
+     * unset, no identity is checked. The streamed captures do not carry the identity themselves; it is the
+     * `catalogId` of the session the request was sent in.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcUuid|null
+     */
+    public function getCatalogId()
+    {
+        return $this->catalogId;
+    }
+
+    public function hasCatalogId()
+    {
+        return isset($this->catalogId);
+    }
+
+    public function clearCatalogId()
+    {
+        unset($this->catalogId);
+    }
+
+    /**
+     * Identity of the catalog incarnation `sinceVersion`/`sinceIndex` was recorded on - the `catalogId` a client
+     * stored together with the position. Catalog versions mean something only within one incarnation: replacing,
+     * restoring or duplicating a catalog starts a different version sequence under the same name. When set and
+     * the session's catalog is a different incarnation, the stream fails with
+     * `ChangeCaptureResumePositionInvalidException` (reason `DIFFERENT_INCARNATION`) instead of streaming an
+     * unrelated version sequence - or, for a version the new incarnation has not reached yet, an empty one. If
+     * unset, no identity is checked. The streamed captures do not carry the identity themselves; it is the
+     * `catalogId` of the session the request was sent in.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $var
+     * @return $this
+     */
+    public function setCatalogId($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcUuid::class);
+        $this->catalogId = $var;
 
         return $this;
     }

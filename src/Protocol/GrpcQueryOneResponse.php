@@ -10,11 +10,10 @@ use Google\Protobuf\Internal\GPBUtil;
 
 /**
  * Response for a query executed via QueryOne, i.e. expecting zero or one matching entity. At most one of
- * `entityReference`/`sealedEntity`/`binaryEntity` is populated. If an entity matched, which one is chosen
- * the same way as in `GrpcDataChunk`: no `entityFetch` requirement in the query's `require` block yields
- * `entityReference`; an `entityFetch` requirement yields `sealedEntity` (structured form) or `binaryEntity`
- * (binary storage form), depending on whether the session uses the binary storage format. If no entity
- * matched the query, all three fields are left unset - this is not an error.
+ * `entityReference`/`sealedEntity` is populated. The populated field is chosen the same way as in
+ * `GrpcDataChunk`: no `entityFetch` requirement in the query's `require` block yields
+ * `entityReference`; an `entityFetch` requirement yields `sealedEntity`. If no entity matched the query,
+ * both fields are left unset - this is not an error.
  *
  * Generated from protobuf message <code>io.evitadb.externalApi.grpc.generated.GrpcQueryOneResponse</code>
  */
@@ -22,25 +21,18 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
 {
     /**
      * The matched entity as a reference (type + primary key only). See the message-level comment for when
-     * this field (vs. the other two) is populated.
+     * this field (vs. the other) is populated.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReference = 1;</code>
      */
     protected $entityReference = null;
     /**
-     * The matched entity, fully fetched in structured (non-binary) form. See the message-level comment for
-     * when this field (vs. the other two) is populated.
+     * The matched entity, fully fetched in structured form. See the message-level comment for
+     * when this field (vs. the other) is populated.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntity = 2;</code>
      */
     protected $sealedEntity = null;
-    /**
-     * The matched entity, fully fetched in the server's binary storage format. See the message-level comment
-     * for when this field (vs. the other two) is populated.
-     *
-     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntity = 3;</code>
-     */
-    protected $binaryEntity = null;
 
     /**
      * Constructor.
@@ -50,13 +42,10 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
      *
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference $entityReference
      *           The matched entity as a reference (type + primary key only). See the message-level comment for when
-     *           this field (vs. the other two) is populated.
+     *           this field (vs. the other) is populated.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $sealedEntity
-     *           The matched entity, fully fetched in structured (non-binary) form. See the message-level comment for
-     *           when this field (vs. the other two) is populated.
-     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity $binaryEntity
-     *           The matched entity, fully fetched in the server's binary storage format. See the message-level comment
-     *           for when this field (vs. the other two) is populated.
+     *           The matched entity, fully fetched in structured form. See the message-level comment for
+     *           when this field (vs. the other) is populated.
      * }
      */
     public function __construct($data = NULL) {
@@ -66,7 +55,7 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
 
     /**
      * The matched entity as a reference (type + primary key only). See the message-level comment for when
-     * this field (vs. the other two) is populated.
+     * this field (vs. the other) is populated.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReference = 1;</code>
      * @return \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference|null
@@ -88,7 +77,7 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
 
     /**
      * The matched entity as a reference (type + primary key only). See the message-level comment for when
-     * this field (vs. the other two) is populated.
+     * this field (vs. the other) is populated.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcEntityReference entityReference = 1;</code>
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcEntityReference $var
@@ -103,8 +92,8 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The matched entity, fully fetched in structured (non-binary) form. See the message-level comment for
-     * when this field (vs. the other two) is populated.
+     * The matched entity, fully fetched in structured form. See the message-level comment for
+     * when this field (vs. the other) is populated.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntity = 2;</code>
      * @return \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity|null
@@ -125,8 +114,8 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The matched entity, fully fetched in structured (non-binary) form. See the message-level comment for
-     * when this field (vs. the other two) is populated.
+     * The matched entity, fully fetched in structured form. See the message-level comment for
+     * when this field (vs. the other) is populated.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSealedEntity sealedEntity = 2;</code>
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $var
@@ -136,44 +125,6 @@ class GrpcQueryOneResponse extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity::class);
         $this->sealedEntity = $var;
-
-        return $this;
-    }
-
-    /**
-     * The matched entity, fully fetched in the server's binary storage format. See the message-level comment
-     * for when this field (vs. the other two) is populated.
-     *
-     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntity = 3;</code>
-     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity|null
-     */
-    public function getBinaryEntity()
-    {
-        return $this->binaryEntity;
-    }
-
-    public function hasBinaryEntity()
-    {
-        return isset($this->binaryEntity);
-    }
-
-    public function clearBinaryEntity()
-    {
-        unset($this->binaryEntity);
-    }
-
-    /**
-     * The matched entity, fully fetched in the server's binary storage format. See the message-level comment
-     * for when this field (vs. the other two) is populated.
-     *
-     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcBinaryEntity binaryEntity = 3;</code>
-     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity $var
-     * @return $this
-     */
-    public function setBinaryEntity($var)
-    {
-        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcBinaryEntity::class);
-        $this->binaryEntity = $var;
 
         return $this;
     }

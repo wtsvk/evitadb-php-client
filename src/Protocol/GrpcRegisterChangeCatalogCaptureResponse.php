@@ -19,8 +19,8 @@ use Google\Protobuf\Internal\GPBUtil;
 class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Identification of the registered subscription. Present on every message, not just the initial
-     * acknowledgement.
+     * Identification of the registered subscription. Set on `ACKNOWLEDGEMENT` and `HEARTBEAT` messages (when a
+     * subscription id is available), unset on `CHANGE` messages.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid uuid = 1;</code>
      */
@@ -46,6 +46,18 @@ class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcHeartBeat heartBeat = 4;</code>
      */
     protected $heartBeat = null;
+    /**
+     * Identity of the catalog incarnation the subscription is bound to - every capture of the stream belongs to
+     * its version sequence, so a consumer storing `capture.version`/`capture.index` as its resume position stores
+     * this value with it and passes it back as `GrpcRegisterChangeCatalogCaptureRequest.catalogId`. Populated
+     * when `responseType` is `ACKNOWLEDGEMENT` or `HEARTBEAT`; unset on `CHANGE` messages, whose captures
+     * belong to the incarnation the acknowledgement named. Its presence on the acknowledgement also tells the
+     * client that the server checked `GrpcRegisterChangeCatalogCaptureRequest.catalogId`; an acknowledgement
+     * without it comes from a server that predates the field and ignored the requested identity.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     */
+    protected $catalogId = null;
 
     /**
      * Constructor.
@@ -54,8 +66,8 @@ class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal
      *     Optional. Data for populating the Message object.
      *
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $uuid
-     *           Identification of the registered subscription. Present on every message, not just the initial
-     *           acknowledgement.
+     *           Identification of the registered subscription. Set on `ACKNOWLEDGEMENT` and `HEARTBEAT` messages (when a
+     *           subscription id is available), unset on `CHANGE` messages.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcChangeCatalogCapture $capture
      *           The single mutation (CDC event) delivered by this message. Populated only when `responseType` is
      *           `CHANGE`; unset otherwise.
@@ -65,6 +77,14 @@ class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcHeartBeat $heartBeat
      *           Heartbeat information. Populated when `responseType` is `ACKNOWLEDGEMENT` or `HEARTBEAT`; unset when
      *           `responseType` is `CHANGE`.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $catalogId
+     *           Identity of the catalog incarnation the subscription is bound to - every capture of the stream belongs to
+     *           its version sequence, so a consumer storing `capture.version`/`capture.index` as its resume position stores
+     *           this value with it and passes it back as `GrpcRegisterChangeCatalogCaptureRequest.catalogId`. Populated
+     *           when `responseType` is `ACKNOWLEDGEMENT` or `HEARTBEAT`; unset on `CHANGE` messages, whose captures
+     *           belong to the incarnation the acknowledgement named. Its presence on the acknowledgement also tells the
+     *           client that the server checked `GrpcRegisterChangeCatalogCaptureRequest.catalogId`; an acknowledgement
+     *           without it comes from a server that predates the field and ignored the requested identity.
      * }
      */
     public function __construct($data = NULL) {
@@ -73,8 +93,8 @@ class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal
     }
 
     /**
-     * Identification of the registered subscription. Present on every message, not just the initial
-     * acknowledgement.
+     * Identification of the registered subscription. Set on `ACKNOWLEDGEMENT` and `HEARTBEAT` messages (when a
+     * subscription id is available), unset on `CHANGE` messages.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid uuid = 1;</code>
      * @return \Wtsvk\EvitaDbClient\Protocol\GrpcUuid|null
@@ -95,8 +115,8 @@ class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal
     }
 
     /**
-     * Identification of the registered subscription. Present on every message, not just the initial
-     * acknowledgement.
+     * Identification of the registered subscription. Set on `ACKNOWLEDGEMENT` and `HEARTBEAT` messages (when a
+     * subscription id is available), unset on `CHANGE` messages.
      *
      * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid uuid = 1;</code>
      * @param \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $var
@@ -210,6 +230,54 @@ class GrpcRegisterChangeCatalogCaptureResponse extends \Google\Protobuf\Internal
     {
         GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcHeartBeat::class);
         $this->heartBeat = $var;
+
+        return $this;
+    }
+
+    /**
+     * Identity of the catalog incarnation the subscription is bound to - every capture of the stream belongs to
+     * its version sequence, so a consumer storing `capture.version`/`capture.index` as its resume position stores
+     * this value with it and passes it back as `GrpcRegisterChangeCatalogCaptureRequest.catalogId`. Populated
+     * when `responseType` is `ACKNOWLEDGEMENT` or `HEARTBEAT`; unset on `CHANGE` messages, whose captures
+     * belong to the incarnation the acknowledgement named. Its presence on the acknowledgement also tells the
+     * client that the server checked `GrpcRegisterChangeCatalogCaptureRequest.catalogId`; an acknowledgement
+     * without it comes from a server that predates the field and ignored the requested identity.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcUuid|null
+     */
+    public function getCatalogId()
+    {
+        return $this->catalogId;
+    }
+
+    public function hasCatalogId()
+    {
+        return isset($this->catalogId);
+    }
+
+    public function clearCatalogId()
+    {
+        unset($this->catalogId);
+    }
+
+    /**
+     * Identity of the catalog incarnation the subscription is bound to - every capture of the stream belongs to
+     * its version sequence, so a consumer storing `capture.version`/`capture.index` as its resume position stores
+     * this value with it and passes it back as `GrpcRegisterChangeCatalogCaptureRequest.catalogId`. Populated
+     * when `responseType` is `ACKNOWLEDGEMENT` or `HEARTBEAT`; unset on `CHANGE` messages, whose captures
+     * belong to the incarnation the acknowledgement named. Its presence on the acknowledgement also tells the
+     * client that the server checked `GrpcRegisterChangeCatalogCaptureRequest.catalogId`; an acknowledgement
+     * without it comes from a server that predates the field and ignored the requested identity.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcUuid catalogId = 5;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcUuid $var
+     * @return $this
+     */
+    public function setCatalogId($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcUuid::class);
+        $this->catalogId = $var;
 
         return $this;
     }

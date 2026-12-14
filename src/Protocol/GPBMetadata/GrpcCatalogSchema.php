@@ -19,7 +19,7 @@ class GrpcCatalogSchema
         \GPBMetadata\Google\Protobuf\Wrappers::initOnce();
         $pool->internalAddGeneratedFile(
             '
-À
+£
 GrpcCatalogSchema.proto%io.evitadb.externalApi.grpc.generatedGrpcEvitaDataTypes.protogoogle/protobuf/wrappers.proto"¿
 GrpcCatalogSchema
 name (	
@@ -32,7 +32,8 @@ attributes (2H.io.evitadb.externalApi.grpc.generated.GrpcCatalogSchema.Attri
 conflictResolution (2=.io.evitadb.externalApi.grpc.generated.GrpcConflictResolutions
 AttributesEntry
 key (	O
-value (2@.io.evitadb.externalApi.grpc.generated.GrpcGlobalAttributeSchema:8"¡	
+value (2@.io.evitadb.externalApi.grpc.generated.GrpcGlobalAttributeSchema:8"„
+
 GrpcGlobalAttributeSchema
 name (	1
 description (2.google.protobuf.StringValue7
@@ -54,7 +55,8 @@ filterable (B
 filterableInScopes (26.io.evitadb.externalApi.grpc.generated.GrpcEntityScopeP
 sortableInScopes (26.io.evitadb.externalApi.grpc.generated.GrpcEntityScopen
 uniqueGloballyInScopes (2N.io.evitadb.externalApi.grpc.generated.GrpcScopedGlobalAttributeUniquenessTypei
-conflictResolutionOverride (2E.io.evitadb.externalApi.grpc.generated.GrpcConflictResolutionOverrideBVPªEvitaDBÊWtsvk\\EvitaDbClient\\Protocolâ(Wtsvk\\EvitaDbClient\\Protocol\\GPBMetadatabproto3'
+conflictResolutionOverride (2E.io.evitadb.externalApi.grpc.generated.GrpcConflictResolutionOverridea
+accelerated (2L.io.evitadb.externalApi.grpc.generated.GrpcScopedAttributeFilterAcceleratorsBVPªEvitaDBÊWtsvk\\EvitaDbClient\\Protocolâ(Wtsvk\\EvitaDbClient\\Protocol\\GPBMetadatabproto3'
         , true);
 
         static::$is_initialized = true;

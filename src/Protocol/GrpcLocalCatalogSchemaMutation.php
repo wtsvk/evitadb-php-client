@@ -83,6 +83,9 @@ class GrpcLocalCatalogSchemaMutation extends \Google\Protobuf\Internal\Message
      *           Mutation is responsible for setting value `AttributeSchema.conflictResolutionOverride` in `CatalogSchema`.
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcModifyCatalogSchemaConflictResolutionMutation $modifyCatalogSchemaConflictResolutionMutation
      *           Mutation is responsible for setting value to a `CatalogSchema.conflictResolution` in `CatalogSchema`.
+     *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation $setAttributeSchemaAcceleratedMutation
+     *           Mutation is responsible for setting the filter accelerators of a `GlobalAttributeSchema` in `CatalogSchema`.
+     *           Mutation can be used for altering also the existing `AttributeSchema` or `GlobalAttributeSchema` alone.
      * }
      */
     public function __construct($data = NULL) {
@@ -827,6 +830,39 @@ class GrpcLocalCatalogSchemaMutation extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcModifyCatalogSchemaConflictResolutionMutation::class);
         $this->writeOneof(35, $var);
+
+        return $this;
+    }
+
+    /**
+     * Mutation is responsible for setting the filter accelerators of a `GlobalAttributeSchema` in `CatalogSchema`.
+     * Mutation can be used for altering also the existing `AttributeSchema` or `GlobalAttributeSchema` alone.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSetAttributeSchemaAcceleratedMutation setAttributeSchemaAcceleratedMutation = 36;</code>
+     * @return \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation|null
+     */
+    public function getSetAttributeSchemaAcceleratedMutation()
+    {
+        return $this->readOneof(36);
+    }
+
+    public function hasSetAttributeSchemaAcceleratedMutation()
+    {
+        return $this->hasOneof(36);
+    }
+
+    /**
+     * Mutation is responsible for setting the filter accelerators of a `GlobalAttributeSchema` in `CatalogSchema`.
+     * Mutation can be used for altering also the existing `AttributeSchema` or `GlobalAttributeSchema` alone.
+     *
+     * Generated from protobuf field <code>.io.evitadb.externalApi.grpc.generated.GrpcSetAttributeSchemaAcceleratedMutation setAttributeSchemaAcceleratedMutation = 36;</code>
+     * @param \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation $var
+     * @return $this
+     */
+    public function setSetAttributeSchemaAcceleratedMutation($var)
+    {
+        GPBUtil::checkMessage($var, \Wtsvk\EvitaDbClient\Protocol\GrpcSetAttributeSchemaAcceleratedMutation::class);
+        $this->writeOneof(36, $var);
 
         return $this;
     }

@@ -37,7 +37,8 @@ class GrpcFacetGroupStatistics extends \Google\Protobuf\Internal\Message
      */
     protected $groupEntity = null;
     /**
-     * Contains number of distinct entities in the response that possess any reference in this group.
+     * Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     * any reference in this group.
      *
      * Generated from protobuf field <code>int32 count = 4;</code>
      */
@@ -62,7 +63,8 @@ class GrpcFacetGroupStatistics extends \Google\Protobuf\Internal\Message
      *     @type \Wtsvk\EvitaDbClient\Protocol\GrpcSealedEntity $groupEntity
      *           Contains referenced entity representing this group.
      *     @type int $count
-     *           Contains number of distinct entities in the response that possess any reference in this group.
+     *           Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     *           any reference in this group.
      *     @type array<\Wtsvk\EvitaDbClient\Protocol\GrpcFacetStatistics>|\Google\Protobuf\Internal\RepeatedField $facetStatistics
      *           Contains statistics of individual facets.
      * }
@@ -171,7 +173,8 @@ class GrpcFacetGroupStatistics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Contains number of distinct entities in the response that possess any reference in this group.
+     * Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     * any reference in this group.
      *
      * Generated from protobuf field <code>int32 count = 4;</code>
      * @return int
@@ -182,7 +185,8 @@ class GrpcFacetGroupStatistics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Contains number of distinct entities in the response that possess any reference in this group.
+     * Contains number of distinct entities of the query result, filtered without its user filter part, that possess
+     * any reference in this group.
      *
      * Generated from protobuf field <code>int32 count = 4;</code>
      * @param int $var
